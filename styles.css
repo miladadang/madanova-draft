@@ -27,6 +27,8 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
 }
 .logo { font-weight: 500; letter-spacing: -.035em; font-size: 15px; }
 .top__right { display: flex; align-items: center; gap: clamp(20px, 3vw, 44px); }
+.top__cta { padding: 10px 18px; border: 1px solid var(--fg); font-size: 12px; line-height: 1; letter-spacing: .06em; transition: background .25s, color .25s; }
+.top__cta:hover { background: var(--fg); color: var(--bg); }
 .lang { display: flex; gap: 6px; color: var(--fg); }
 .lang button { padding: 6px 0; opacity: 1; }
 .lang button[aria-pressed="false"] { opacity: 1; } /* оба обозначения одного цвета */
@@ -51,6 +53,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   border-bottom: 1px solid var(--line); padding: clamp(36px, 4.6vw, 72px) 0 6px; transition: padding-left .3s ease;
 }
 .menu a:hover { padding-left: .5em; }
+.menu a.menu__cta { display: none; }
 
 /* hero */
 .hero {
@@ -85,7 +88,8 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   font-size: clamp(44px, 10.2vw, 178px);
   mix-blend-mode: difference; color: #fff; pointer-events: none;
 }
-.hero__title span:last-child { padding-left: clamp(0px, 8vw, 140px); }
+.title-d span:last-child { padding-left: clamp(0px, 8vw, 140px); }
+.title-m { display: none; }
 
 .hero__foot {
   position: relative; z-index: 4; grid-row: 3;
@@ -108,8 +112,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   .top { height: 52px; font-size: 12px; }
   .logo { font-size: 14px; }
   .hero { padding-top: 52px; }
-  /* два тега одним блоком: прижат к правому краю, внутри выровнен по левому */
-  .hero__metas { top: 70px; left: auto; right: var(--pad); gap: 8px; }
+  .hero__metas { top: 70px; gap: 8px; }
   .hero__meta { position: static; font-size: 14px; }
   .ribbon { inset: 52px 0 0 0; }
   .f-a { width: 40vw; }
@@ -118,8 +121,11 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   .f-d { width: 34vw; }
   .f-e { width: 44vw; }
   .f-f { width: 62vw; }
-  .hero__title { font-size: 13.4vw; }
-  .hero__title span:last-child { padding-left: 0; }
+  .top__cta { display: none; }
+  .title-d { display: none; }
+  /* «Привет,» слева; «я Саша / Мадэнова» одним блоком: прижат к правому краю, внутри выровнен по левому */
+  .title-m { display: flex; flex-direction: column; font-size: 13.4vw; }
+  .title-m .blk { align-self: flex-end; display: flex; flex-direction: column; align-items: flex-start; }
   .hero__foot { flex-direction: column-reverse; align-items: stretch; gap: 20px; }
   .hero__tag { max-width: none; text-align: left; font-size: 16px; }
   .cta { width: 100%; padding: 20px 22px; font-size: 15px; }
@@ -127,6 +133,8 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
 
 @media (max-width: 767px) {
   .menu a { font-size: 11.5vw; padding: 56px 0 6px; }
+  .menu a.menu__cta { display: flex; justify-content: center; margin-top: 28px; padding: 20px 22px; border: 1px solid var(--fg); border-bottom: 1px solid var(--fg); font-size: 15px; line-height: 1; letter-spacing: .06em; }
+  .menu a.menu__cta:hover { padding-left: 22px; }
 }
 
 @media (prefers-reduced-motion: reduce) { .menu a { transition: none; } }
