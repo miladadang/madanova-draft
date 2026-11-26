@@ -36,6 +36,30 @@
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(saved === 'en' ? 'en' : 'ru');
 
+  // ---------- mobile title: выравнивание по реальному левому краю букв ----------
+  // У разных букв разные боковые поля шрифта («Я» и «М» стоят по-разному при одинаковом отступе),
+  // поэтому измеряем поле первой буквы каждой строки и сдвигаем строки так, чтобы края букв совпали.
+  var ctx = document.createElement('canvas').getContext('2d');
+  function alignTitle() {
+    var lines = Array.prototype.slice.call(document.querySelectorAll('.title-m .blk > span'));
+    if (!lines.length) return;
+    lines.forEach(function (el) { el.style.marginLeft = ''; });
+    var cs = getComputedStyle(lines[0]);
+    var size = 200;
+    ctx.font = cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily;
+    var bearings = lines.map(function (el) {
+      var ch = el.textContent.trim().charAt(0).toUpperCase();
+      return -ctx.measureText(ch).actualBoundingBoxLeft / size; // в em
+    });
+    var min = Math.min.apply(null, bearings);
+    var fs = parseFloat(cs.fontSize);
+    lines.forEach(function (el, i) { el.style.marginLeft = (-(bearings[i] - min) * fs).toFixed(2) + 'px'; });
+  }
+  document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', alignTitle); });
+  window.addEventListener('resize', alignTitle);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignTitle);
+  alignTitle();
+
   // ---------- menu ----------
   var btn = document.querySelector('.menu-btn');
   var menu = document.getElementById('menu');
