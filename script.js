@@ -6,14 +6,14 @@
       nav_work: 'Работы', nav_recognition: 'Признание', nav_services: 'Услуги', nav_about: 'Обо мне', nav_contact: 'Контакты',
       role: 'AI-креативный директор', role2: 'AI Production',
       h1a: 'Привет, я', h1b: 'Саша Мадэнова',
-      cta: 'Обсудить проект', scroll: 'Работы'
+      cta: 'Смотреть работы', tag: 'Фотосерии и имиджевые ролики для fashion-брендов.'
     },
     en: {
       logo: 'Sasha Madenova', menu: 'Menu',
       nav_work: 'Work', nav_recognition: 'Recognition', nav_services: 'Services', nav_about: 'About', nav_contact: 'Contact',
       role: 'AI Creative Director', role2: 'AI Production',
       h1a: 'Hi, I’m', h1b: 'Sasha Madenova',
-      cta: 'Discuss a project', scroll: 'Work'
+      cta: 'View work', tag: 'Photo series and brand films for fashion brands.'
     }
   };
 
@@ -49,10 +49,9 @@
   var ribbon = document.querySelector('.ribbon');
   var track = document.querySelector('.ribbon__track');
   var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
-  var mq = window.matchMedia('(min-width: 768px)');
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   var GAP = 0, total = 0, offset = 0, last = 0, raf = null;
-  var SPEED = 26; // px per second
+  function speed() { return Math.max(16, Math.min(30, window.innerWidth * 0.018)); } // px per second
 
   function layout() {
     GAP = Math.round(window.innerWidth * 0.045);
@@ -78,21 +77,19 @@
 
   function tick(t) {
     if (!last) last = t;
-    offset += (t - last) / 1000 * SPEED; last = t;
+    offset += (t - last) / 1000 * speed(); last = t;
     render();
     raf = requestAnimationFrame(tick);
   }
 
   function start() {
     stop();
-    if (!mq.matches) { frames.forEach(function (f) { f.style.transform = ''; }); return; }
     layout(); render();
     if (!reduce.matches) { last = 0; raf = requestAnimationFrame(tick); }
   }
   function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
 
   window.addEventListener('resize', start);
-  mq.addEventListener && mq.addEventListener('change', start);
   document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
   window.addEventListener('load', start);
   start();
