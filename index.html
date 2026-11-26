@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sasha Madenova</title>
+  <meta name="description" content="AI Creative Director / AI Production">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&display=swap&subset=cyrillic,latin" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="#top" data-i18n="logo">Sasha Madenova</a>
+    <div class="top__right">
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="ru" aria-pressed="true">RU</button>
+        <span aria-hidden="true">/</span>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">
+        <span data-i18n="menu">Меню</span>
+        <i aria-hidden="true"></i>
+      </button>
+    </div>
+  </header>
+
+  <nav class="menu" id="menu" aria-label="Menu" hidden>
+    <a href="#works" data-i18n="nav_work">Работы</a>
+    <a href="#recognition" data-i18n="nav_recognition">Признание</a>
+    <a href="#services" data-i18n="nav_services">Услуги</a>
+    <a href="#about" data-i18n="nav_about">Обо мне</a>
+    <a href="#contact" data-i18n="nav_contact">Контакты</a>
+  </nav>
+
+  <main>
+    <section class="hero" id="top">
+      <div class="hero__meta hero__meta--l">
+        <span>[</span><span data-i18n="role">AI-креативный директор</span><span>]</span>
+      </div>
+      <div class="hero__meta hero__meta--r">
+        <span>[</span><span data-i18n="role2">AI Production</span><span>]</span>
+      </div>
+
+      <div class="ribbon" aria-label="Selected work">
+        <div class="ribbon__track">
+          <figure class="frame f-a"><img src="assets/ruban-01-leopard.jpg" alt="RUBAN FW 26/27, серия 01" draggable="false"></figure>
+          <figure class="frame f-b"><img src="assets/ruban-02-dress.webp" alt="RUBAN FW 26/27, серия 02" draggable="false"></figure>
+          <figure class="frame f-c"><img src="assets/ck-portrait.webp" alt="Calvin Klein, спек-ролик" draggable="false"></figure>
+          <figure class="frame f-d"><img src="assets/ruban-02-dress.webp" alt="" draggable="false"></figure>
+          <figure class="frame f-e"><img src="assets/ruban-01-leopard.jpg" alt="" draggable="false"></figure>
+          <figure class="frame f-f"><img src="assets/ck-portrait.webp" alt="" draggable="false"></figure>
+        </div>
+      </div>
+
+      <h1 class="hero__title">
+        <span data-i18n="h1a">Привет, я</span>
+        <span data-i18n="h1b">Саша Мадэнова</span>
+      </h1>
+
+      <div class="hero__foot">
+        <a class="cta" href="#contact"><span data-i18n="cta">Обсудить проект</span><i aria-hidden="true">→</i></a>
+        <span class="hero__scroll" data-i18n="scroll">Работы</span>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

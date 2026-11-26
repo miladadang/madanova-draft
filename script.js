@@ -1,0 +1,99 @@
+(function () {
+  // ---------- i18n ----------
+  var dict = {
+    ru: {
+      logo: 'Саша Мадэнова', menu: 'Меню',
+      nav_work: 'Работы', nav_recognition: 'Признание', nav_services: 'Услуги', nav_about: 'Обо мне', nav_contact: 'Контакты',
+      role: 'AI-креативный директор', role2: 'AI Production',
+      h1a: 'Привет, я', h1b: 'Саша Мадэнова',
+      cta: 'Обсудить проект', scroll: 'Работы'
+    },
+    en: {
+      logo: 'Sasha Madenova', menu: 'Menu',
+      nav_work: 'Work', nav_recognition: 'Recognition', nav_services: 'Services', nav_about: 'About', nav_contact: 'Contact',
+      role: 'AI Creative Director', role2: 'AI Production',
+      h1a: 'Hi, I’m', h1b: 'Sasha Madenova',
+      cta: 'Discuss a project', scroll: 'Work'
+    }
+  };
+
+  function setLang(l) {
+    document.documentElement.lang = l;
+    document.querySelectorAll('[data-i18n]').forEach(function (el) {
+      el.textContent = dict[l][el.getAttribute('data-i18n')];
+    });
+    document.querySelectorAll('[data-lang]').forEach(function (b) {
+      b.setAttribute('aria-pressed', String(b.dataset.lang === l));
+    });
+    try { localStorage.setItem('lang', l); } catch (e) {}
+  }
+  document.querySelectorAll('[data-lang]').forEach(function (b) {
+    b.addEventListener('click', function () { setLang(b.dataset.lang); });
+  });
+  var saved = null;
+  try { saved = localStorage.getItem('lang'); } catch (e) {}
+  setLang(saved === 'en' ? 'en' : 'ru');
+
+  // ---------- menu ----------
+  var btn = document.querySelector('.menu-btn');
+  var menu = document.getElementById('menu');
+  function toggleMenu(open) {
+    btn.setAttribute('aria-expanded', String(open));
+    menu.hidden = !open;
+  }
+  btn.addEventListener('click', function () { toggleMenu(btn.getAttribute('aria-expanded') !== 'true'); });
+  menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') toggleMenu(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleMenu(false); });
+
+  // ---------- ribbon: slow drift along a shallow arc (desktop only) ----------
+  var ribbon = document.querySelector('.ribbon');
+  var track = document.querySelector('.ribbon__track');
+  var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
+  var mq = window.matchMedia('(min-width: 768px)');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var GAP = 0, total = 0, offset = 0, last = 0, raf = null;
+  var SPEED = 26; // px per second
+
+  function layout() {
+    GAP = Math.round(window.innerWidth * 0.045);
+    var x = 0;
+    frames.forEach(function (f) { f._x = x; f._w = f.offsetWidth; f._h = f.offsetHeight; x += f._w + GAP; });
+    total = x;
+  }
+
+  function render() {
+    var vw = window.innerWidth, vh = ribbon.clientHeight;
+    // the 6 frames are one set of 3 shown twice; wrap the whole strip seamlessly
+    frames.forEach(function (f, i) {
+      var x = f._x - offset;
+      x = ((x % total) + total) % total;     // wrap into [0,total)
+      if (x > vw + 40) x -= total;           // frames that wrapped past the right edge reappear on the left
+      var c = (x + f._w / 2 - vw / 2) / (vw / 2);   // -1..1 across the screen
+      var arc = c * c * vh * 0.07;                  // shallow arc, centre higher
+      var tilt = c * 2.2;                           // follows the arc
+      var lift = (i % 3 - 1) * vh * 0.055;          // frames sit at slightly different heights
+      f.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (-f._h / 2 + arc + lift - vh * 0.09).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
+    });
+  }
+
+  function tick(t) {
+    if (!last) last = t;
+    offset += (t - last) / 1000 * SPEED; last = t;
+    render();
+    raf = requestAnimationFrame(tick);
+  }
+
+  function start() {
+    stop();
+    if (!mq.matches) { frames.forEach(function (f) { f.style.transform = ''; }); return; }
+    layout(); render();
+    if (!reduce.matches) { last = 0; raf = requestAnimationFrame(tick); }
+  }
+  function stop() { if (raf) cancelAnimationFrame(raf); raf = null; }
+
+  window.addEventListener('resize', start);
+  mq.addEventListener && mq.addEventListener('change', start);
+  document.addEventListener('visibilitychange', function () { document.hidden ? stop() : start(); });
+  window.addEventListener('load', start);
+  start();
+})();
