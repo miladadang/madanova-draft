@@ -4,16 +4,16 @@
     ru: {
       logo: 'Саша Мадэнова', menu: 'Меню',
       nav_work: 'Работы', nav_recognition: 'Признание', nav_services: 'Услуги', nav_about: 'Обо мне', nav_contact: 'Контакты',
-      role: 'AI-креативный директор', role2: 'AI Production',
+      role: 'AI-креативный директор', role2: 'AI продакшн',
       h1a: 'Привет, я', h1b: 'Саша Мадэнова',
-      cta: 'Смотреть работы', tag: 'Фотосерии и имиджевые ролики для fashion-брендов.'
+      cta: 'Смотреть работы', tag: 'Фотосерии и имиджевые ролики для fashion-брендов'
     },
     en: {
       logo: 'Sasha Madenova', menu: 'Menu',
       nav_work: 'Work', nav_recognition: 'Recognition', nav_services: 'Services', nav_about: 'About', nav_contact: 'Contact',
       role: 'AI Creative Director', role2: 'AI Production',
       h1a: 'Hi, I’m', h1b: 'Sasha Madenova',
-      cta: 'View work', tag: 'Photo series and brand films for fashion brands.'
+      cta: 'View work', tag: 'Photo series and brand films for fashion brands'
     }
   };
 
