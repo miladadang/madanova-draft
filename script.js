@@ -13,8 +13,8 @@
       menu: 'Menu',
       nav_work: 'Work', nav_recognition: 'Recognition', nav_services: 'Services', nav_about: 'About', nav_contact: 'Contact',
       role: 'AI Creative Director', role2: 'AI Production',
-      h1a: 'Hi, I’m', h1b: 'Sasha Madenova',
-      m1: 'Hi,', m2: 'I’m Sasha', m3: 'Madenova', top_cta: 'Discuss a project',
+      h1a: 'Hello, I’m', h1b: 'Sasha Madenova',
+      m1: 'Hello,', m2: 'I’m Sasha', m3: 'Madenova', top_cta: 'Discuss a project',
       cta: 'View work', tag: 'Photo series and brand films for fashion brands'
     }
   };
