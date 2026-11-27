@@ -2,15 +2,15 @@
   // ---------- i18n ----------
   var dict = {
     ru: {
-      logo: 'Саша Мадэнова', menu: 'Меню',
+      menu: 'Меню',
       nav_work: 'Работы', nav_recognition: 'Признание', nav_services: 'Услуги', nav_about: 'Обо мне', nav_contact: 'Контакты',
-      role: 'AI-креативный директор', role2: 'AI продакшн',
+      role: 'AI-креативный директор', role2: 'AI-продакшн',
       h1a: 'Привет, я', h1b: 'Саша Мадэнова',
       m1: 'Привет,', m2: 'я Саша', m3: 'Мадэнова', top_cta: 'Обсудить проект',
       cta: 'Смотреть работы', tag: 'Фотосерии и имиджевые ролики для fashion-брендов'
     },
     en: {
-      logo: 'Sasha Madenova', menu: 'Menu',
+      menu: 'Menu',
       nav_work: 'Work', nav_recognition: 'Recognition', nav_services: 'Services', nav_about: 'About', nav_contact: 'Contact',
       role: 'AI Creative Director', role2: 'AI Production',
       h1a: 'Hi, I’m', h1b: 'Sasha Madenova',
@@ -36,26 +36,20 @@
   try { saved = localStorage.getItem('lang'); } catch (e) {}
   setLang(saved === 'en' ? 'en' : 'ru');
 
-  // ---------- mobile title: выравнивание по реальному левому краю букв ----------
-  // У разных букв разные боковые поля шрифта («Я» и «М» стоят по-разному при одинаковом отступе),
-  // поэтому измеряем поле первой буквы каждой строки и сдвигаем строки так, чтобы края букв совпали.
+  // ---------- mobile title: «я» и «М» по одной вертикали ----------
+  // У букв разные боковые поля шрифта, поэтому выравниваем строки по реальному краю первой буквы.
   var ctx = document.createElement('canvas').getContext('2d');
   function alignTitle() {
     var lines = Array.prototype.slice.call(document.querySelectorAll('.title-m .blk > span'));
     if (!lines.length) return;
     lines.forEach(function (el) { el.style.marginLeft = ''; });
     var cs = getComputedStyle(lines[0]);
-    var size = 200;
-    ctx.font = cs.fontWeight + ' ' + size + 'px ' + cs.fontFamily;
-    var bearings = lines.map(function (el) {
-      var ch = el.textContent.trim().charAt(0).toUpperCase();
-      return -ctx.measureText(ch).actualBoundingBoxLeft / size; // в em
-    });
-    var min = Math.min.apply(null, bearings);
-    var fs = parseFloat(cs.fontSize);
-    lines.forEach(function (el, i) { el.style.marginLeft = (-(bearings[i] - min) * fs).toFixed(2) + 'px'; });
+    ctx.font = cs.fontWeight + ' 200px ' + cs.fontFamily;
+    var b = lines.map(function (el) { return -ctx.measureText(el.textContent.trim().charAt(0).toUpperCase()).actualBoundingBoxLeft / 200; });
+    var min = Math.min.apply(null, b), fs = parseFloat(cs.fontSize);
+    lines.forEach(function (el, i) { el.style.marginLeft = (-(b[i] - min) * fs).toFixed(2) + 'px'; });
   }
-  document.querySelectorAll('[data-lang]').forEach(function (b) { b.addEventListener('click', alignTitle); });
+  document.querySelectorAll('[data-lang]').forEach(function (el) { el.addEventListener('click', alignTitle); });
   window.addEventListener('resize', alignTitle);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignTitle);
   alignTitle();
@@ -71,7 +65,7 @@
   menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') toggleMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleMenu(false); });
 
-  // ---------- ribbon: slow drift along a shallow arc (desktop only) ----------
+  // ---------- ribbon: slow drift along a shallow arc, inside its own zone ----------
   var ribbon = document.querySelector('.ribbon');
   var track = document.querySelector('.ribbon__track');
   var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
@@ -94,10 +88,10 @@
       x = ((x % total) + total) % total;     // wrap into [0,total)
       if (x > vw + 40) x -= total;           // frames that wrapped past the right edge reappear on the left
       var c = (x + f._w / 2 - vw / 2) / (vw / 2);   // -1..1 across the screen
-      var arc = c * c * vh * 0.07;                  // shallow arc, centre higher
-      var tilt = c * 2.2;                           // follows the arc
-      var lift = (i % 3 - 1) * vh * 0.055;          // frames sit at slightly different heights
-      f.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (-f._h / 2 + arc + lift - vh * 0.09).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
+      var arc = c * c * vh * 0.035;                 // shallow arc, centre higher
+      var tilt = c * 2.6;                           // follows the arc
+      var lift = (i % 3 - 1) * vh * 0.03;           // frames sit at slightly different heights
+      f.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + (-f._h / 2 + arc + lift).toFixed(1) + 'px,0) rotate(' + tilt.toFixed(2) + 'deg)';
     });
   }
 
