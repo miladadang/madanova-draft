@@ -49,10 +49,33 @@
     var min = Math.min.apply(null, b), fs = parseFloat(cs.fontSize);
     lines.forEach(function (el, i) { el.style.marginLeft = (-(b[i] - min) * fs).toFixed(2) + 'px'; });
   }
-  document.querySelectorAll('[data-lang]').forEach(function (el) { el.addEventListener('click', alignTitle); });
-  window.addEventListener('resize', alignTitle);
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(alignTitle);
-  alignTitle();
+  // ---------- title: равные отступы слева и справа по реальным краям букв ----------
+  // Рамка блока чуть шире и смещена относительно самих букв, поэтому центрируем по краям букв.
+  function centerTitle() {
+    document.querySelectorAll('.hero__title').forEach(function (title) {
+      title.style.transform = '';
+      if (getComputedStyle(title).display === 'none') return;
+      var left = Infinity, right = -Infinity;
+      title.querySelectorAll('span').forEach(function (s) {
+        if (s.children.length) return;
+        var cs = getComputedStyle(s), text = s.textContent.trim().toUpperCase();
+        ctx.font = cs.fontWeight + ' ' + cs.fontSize + ' ' + cs.fontFamily;
+        var m = ctx.measureText(text);
+        var x = s.getBoundingClientRect().left + parseFloat(cs.paddingLeft);
+        var spacing = parseFloat(cs.letterSpacing) || 0;
+        left = Math.min(left, x - m.actualBoundingBoxLeft);
+        right = Math.max(right, x + m.actualBoundingBoxRight + spacing * (text.length - 1));
+      });
+      var shift = (document.documentElement.clientWidth - right - left) / 2;
+      title.style.transform = 'translateX(' + shift.toFixed(2) + 'px)';
+    });
+  }
+  function fitTitle() { alignTitle(); centerTitle(); }
+
+  document.querySelectorAll('[data-lang]').forEach(function (el) { el.addEventListener('click', fitTitle); });
+  window.addEventListener('resize', fitTitle);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
+  fitTitle();
 
   // ---------- menu ----------
   var btn = document.querySelector('.menu-btn');
