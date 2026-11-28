@@ -7,7 +7,8 @@
       role: 'AI-креативный директор', role2: 'AI-продакшн',
       h1a: 'Привет, я', h1b: 'Саша Мадэнова',
       m1: 'Привет,', m2: 'я Саша', m3: 'Мадэнова', top_cta: 'Обсудить проект',
-      cta: 'Смотреть работы', tag: 'Фотосерии и имиджевые ролики для fashion-брендов'
+      cta: 'Смотреть работы', tag: 'Фотосерии и имиджевые ролики для fashion-брендов',
+      w_spec: 'Спек-ролик', w_s1: 'Серия 01', w_s2: 'Серия 02'
     },
     en: {
       menu: 'Menu',
@@ -15,7 +16,8 @@
       role: 'AI Creative Director', role2: 'AI Production',
       h1a: 'Hello, I’m', h1b: 'Sasha Madenova',
       m1: 'Hello,', m2: 'I’m Sasha', m3: 'Madenova', top_cta: 'Discuss a project',
-      cta: 'View work', tag: 'Photo series and brand films for fashion brands'
+      cta: 'View work', tag: 'Photo series and brand films for fashion brands',
+      w_spec: 'Spec film', w_s1: 'Series 01', w_s2: 'Series 02'
     }
   };
 

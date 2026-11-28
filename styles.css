@@ -8,7 +8,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
-html { background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
+html { scroll-behavior: smooth; background: var(--bg); color: var(--fg); -webkit-text-size-adjust: 100%; }
 body { font-family: var(--font); font-weight: 400; font-style: normal; background: var(--bg); overflow-x: hidden; }
 a { color: inherit; text-decoration: none; }
 button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; text-transform: inherit; letter-spacing: inherit; }
@@ -65,11 +65,11 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   display: flex; flex-direction: column;
 }
 .hero__metas { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding-top: 22px; }
-.hero__meta {
+.hero__meta, .work__tag {
   display: flex; gap: .5em;
   font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim);
 }
-.hero__meta .sl { opacity: .6; }
+.hero__meta .sl, .work__tag .sl { opacity: .6; }
 
 .ribbon { position: relative; flex: 1; min-height: 0; margin: 16px calc(-1 * var(--pad)) 24px; overflow: hidden; pointer-events: none; }
 .ribbon__track { position: absolute; inset: 0; will-change: transform; }
@@ -107,6 +107,23 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
 .cta--white:hover { background: transparent; color: var(--fg); }
 .cta svg { flex: none; width: 18px; height: 18px; }
 
+/* разделы: крупный номер слева, название справа (как в референсе) */
+.section { padding: clamp(72px, 10vw, 160px) var(--pad) 0; scroll-margin-top: 0; }
+.section:last-child { padding-bottom: clamp(72px, 10vw, 160px); }
+.section__head {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  margin-bottom: clamp(32px, 5vw, 72px);
+  font-size: clamp(40px, 7vw, 124px); font-weight: 400; line-height: .9; letter-spacing: -.035em; text-transform: uppercase;
+}
+
+/* работы: один ряд равной высоты, ширина по пропорции кадра, без обрезки */
+.works { display: flex; align-items: flex-start; gap: clamp(10px, 1.4vw, 20px); }
+.work { flex: var(--ar) 1 0; min-width: 0; }
+.work__media { aspect-ratio: var(--ar); overflow: hidden; background: #111; }
+.work__media img { height: 100%; }
+.work figcaption { display: flex; flex-direction: column; gap: 8px; padding-top: 14px; }
+.work__name { font-size: 16px; font-weight: 400; line-height: 1.35; text-transform: uppercase; }
+
 /* mobile: тот же дизайн и та же анимация, меняются только размеры */
 @media (max-width: 767px) {
   .top { height: 52px; font-size: 12px; }
@@ -123,6 +140,11 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   .cta-row { flex-direction: column; gap: 8px; }
   .cta { width: 100%; padding: 16px 20px; }
 
+  .section__head { font-size: 12vw; }
+  .works { flex-direction: column; align-items: stretch; gap: 36px; }
+  .work { flex: none; }
+  .work__name { font-size: 15px; }
+
   .menu { padding: 70px 0 var(--pad); }
   .menu a { font-size: 7vw; padding: .6em var(--pad) .55em; }
   .menu a:hover { padding-left: var(--pad); }
@@ -130,4 +152,4 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   .menu a.menu__cta:hover { padding-left: 20px; }
 }
 
-@media (prefers-reduced-motion: reduce) { .menu a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .menu a { transition: none; } }
