@@ -8,7 +8,9 @@
       h1a: 'Привет, я', h1b: 'Саша Мадэнова',
       m1: 'Привет,', m2: 'я Саша', m3: 'Мадэнова', top_cta: 'Обсудить проект',
       cta: 'Смотреть работы', tag: 'Фотосерии и имиджевые ролики для fashion-брендов',
-      w_s1: 'Серия 01', w_s2: 'Серия 02', w_film: 'Спек-ролик', w_photo: 'AI-фотосерия', w_hint: 'Нажмите на работу, чтобы открыть проект'
+      w_s1: 'Серия 01', w_s2: 'Серия 02', w_film: 'Спек-ролик', w_photo: 'AI-фотосерия', w_hint: 'Нажмите на работу, чтобы открыть проект',
+      rec_a: 'Премия', rec_award: 'AI Design Awards 2026', rec_b: 'Отличие', rec_c: 'Категория', rec_d: 'Выставка',
+      rec_city: 'Барселона, Испания', rec_date: 'март 2027', rec_cert: 'Смотреть сертификат'
     },
     en: {
       menu: 'Menu', menu_close: 'Close',
@@ -17,7 +19,9 @@
       h1a: 'Hello, I’m', h1b: 'Sasha Madenova',
       m1: 'Hello,', m2: 'I’m Sasha', m3: 'Madenova', top_cta: 'Discuss a project',
       cta: 'View work', tag: 'Photo series and brand films for fashion brands',
-      w_s1: 'Series 01', w_s2: 'Series 02', w_film: 'Spec film', w_photo: 'AI photo series', w_hint: 'Tap a work to open the project'
+      w_s1: 'Series 01', w_s2: 'Series 02', w_film: 'Spec film', w_photo: 'AI photo series', w_hint: 'Tap a work to open the project',
+      rec_a: 'Award', rec_award: '2026 AI Design Awards', rec_b: 'Recognition', rec_c: 'Category', rec_d: 'Exhibition',
+      rec_city: 'Barcelona, Spain', rec_date: 'March 2027', rec_cert: 'View certificate'
     }
   };
 
@@ -100,6 +104,22 @@
       row.querySelector('.acc__btn').setAttribute('aria-expanded', String(on));
     });
   });
+
+  // ---------- главная: работа и сертификат открываются поверх страницы ----------
+  var viewer = document.getElementById('viewer');
+  if (viewer) {
+    Array.prototype.forEach.call(document.querySelectorAll('[data-full]'), function (el) {
+      el.addEventListener('click', function () {
+        var img = viewer.querySelector('img');
+        img.src = el.getAttribute('data-full');
+        img.alt = el.textContent.trim() || 'Unspoken Emotions';
+        viewer.showModal();
+        document.documentElement.style.overflow = 'hidden';
+      });
+    });
+    viewer.addEventListener('click', function () { viewer.close(); });
+    viewer.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
+  }
 
   // ---------- ribbon: slow drift along a shallow arc, inside its own zone ----------
   var ribbon = document.querySelector('.ribbon');

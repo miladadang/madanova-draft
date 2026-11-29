@@ -4,6 +4,7 @@
   --dim: rgba(242, 240, 236, .55);
   --line: rgba(242, 240, 236, .16);
   --pad: clamp(16px, 2.4vw, 32px);
+  --gap: clamp(10px, 1.4vw, 20px); /* зазор между столбцами; ось сетки — по центру экрана */
   --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -121,10 +122,11 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   font-size: clamp(40px, 7vw, 124px); font-weight: 400; line-height: .9; letter-spacing: -.035em; text-transform: uppercase;
 }
 
-/* работы: один ряд равной высоты, ширина по пропорции кадра, без обрезки */
-.works { display: flex; align-items: stretch; gap: clamp(10px, 1.4vw, 20px); }
-.work { flex: var(--ar) 1 0; min-width: 0; display: flex; flex-direction: column; }
-.work__media { aspect-ratio: var(--ar); overflow: hidden; background: #111; }
+/* работы: ролик от левого края до центра, две серии от центра до правого края; высота у всех одна */
+.works { container-type: inline-size; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); }
+.work { min-width: 0; display: flex; flex-direction: column; }
+.work:first-child { grid-column: span 2; }
+.work__media { height: calc((100cqw - 2 * var(--gap)) / 3.263); overflow: hidden; background: #111; }
 .work__media img { height: 100%; }
 .work__cap { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; }
 .work__name { font-size: clamp(20px, 1.8vw, 26px); font-weight: 400; line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; }
@@ -188,11 +190,23 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
 .lb__close { align-self: flex-end; flex: none; display: flex; align-items: center; gap: 10px; min-height: 56px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 .lb img { flex: 1; min-height: 0; object-fit: contain; }
 
-/* узкие экраны: крупным названиям тесно в одном ряду — ролик сверху, две серии под ним */
+/* признание: слева сама работа, с середины экрана — название, строки о награде и кнопки */
+.award { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); }
+.award__art { justify-self: start; height: min(100svh - 150px, (50vw - var(--pad)) * 1279 / 964); aspect-ratio: 964 / 1279; padding: 0; overflow: hidden; cursor: zoom-in; }
+.award__art img { transition: transform .45s ease; }
+@media (hover: hover) { .award__art:hover img { transform: scale(1.025); } }
+.award__info { display: flex; flex-direction: column; }
+.award__title { margin-bottom: clamp(24px, 3vw, 48px); font-size: clamp(32px, 4.6vw, 76px); font-weight: 400; line-height: .95; letter-spacing: -.035em; }
+.award__title button { padding: 0; text-align: left; text-transform: uppercase; line-height: inherit; letter-spacing: inherit; }
+.award__row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; border-top: 1px solid var(--line); }
+.award__row:last-child { border-bottom: 1px solid var(--line); }
+.award__row dd { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; font-size: 16px; line-height: 1.35; text-align: right; }
+.award__cta { display: grid; margin-top: auto; padding-top: 32px; }
+.award__cta .cta { gap: 12px; }
+
+/* узкие экраны: названия серий чуть меньше, чтобы помещались в колонку */
 @media (min-width: 768px) and (max-width: 1199px) {
-  .works { flex-wrap: wrap; row-gap: 48px; }
-  .work { flex: 1 1 calc(50% - 20px); }
-  .work:first-child { flex-basis: 100%; }
+  .work__name { font-size: 16px; }
 }
 
 /* mobile: тот же дизайн и та же анимация, меняются только размеры */
@@ -217,6 +231,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   /* ролик на всю ширину, две серии в два столбика */
   .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 10px; }
   .work:first-child { grid-column: 1 / -1; }
+  .work__media { height: auto; aspect-ratio: var(--ar); }
   .work__cap { gap: 8px; padding-top: 12px; }
   .work__name { font-size: 16px; line-height: 1.2; }
   .works__hint { display: block; text-wrap: balance; margin: -12px 0 20px; font-size: 15px; line-height: 1.35; color: var(--dim); }
@@ -244,6 +259,14 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   .acc__panel { grid-column: 1 / -1; grid-row: 2; padding-right: 0; }
   .acc__text { padding: 0 0 24px; font-size: 15px; }
   .next { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
+
+  .award { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .award__art { width: 100%; height: auto; }
+  .award__title { margin-bottom: 20px; font-size: 10vw; }
+  .award__row { padding: 14px 0; }
+  .award__row dd { font-size: 15px; }
+  .award__cta { padding-top: 24px; }
+  .section:last-child { padding-bottom: var(--pad); }
 
   .menu { padding: 70px 0 var(--pad); }
   .menu a { font-size: 7vw; padding: .6em var(--pad) .55em; }
