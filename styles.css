@@ -305,11 +305,15 @@ p, dd { text-wrap: pretty; }
   .srow__arr { width: 22px; height: 22px; }
   .srow__in { grid-template-columns: minmax(0, 1fr); gap: 20px; padding-bottom: 28px; }
   .srow--svc .srow__text, .srow--step .srow__text { padding-left: 0; font-size: 15px; }
-  .srow__price { justify-self: start; text-align: left; font-size: 10vw; }
+  .srow__price { justify-self: start; text-align: left; font-size: 4.7vw; line-height: 1.02; letter-spacing: -.03em; } /* как название услуги */
+  .srow__price small { margin-top: 6px; font-size: 13px; }
   .svc__note { max-width: none; font-size: 15px; }
   .how { grid-template-columns: minmax(0, 1fr); margin-top: 64px; }
   .how__title { position: static; margin-bottom: 14px; font-size: 9vw; }
   .how__cta { padding-top: 24px; }
+
+  /* «Recognition» длиннее экрана: в английской версии название на своей строке, слева */
+  html[lang="en"] #recognition .section__head { flex-direction: column; align-items: flex-start; gap: 6px; }
 
   .menu { padding: 70px 0 var(--pad); }
   .menu a { font-size: 7vw; padding: .6em var(--pad) .55em; }
