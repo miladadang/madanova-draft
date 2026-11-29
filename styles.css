@@ -124,6 +124,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
 .work figcaption { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; }
 .work__name { font-size: clamp(20px, 1.8vw, 26px); font-weight: 400; line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; }
 .work__series { white-space: nowrap; }
+.works__hint { display: none; } /* только на телефоне: там нет наведения */
 
 /* карточка ведёт на страницу проекта: лёгкое увеличение при наведении */
 .work { cursor: pointer; }
@@ -156,8 +157,12 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   .cta { width: 100%; padding: 16px 20px; }
 
   .section__head { font-size: 12vw; }
-  .works { flex-direction: column; align-items: stretch; gap: 36px; }
-  .work { flex: none; }
+  /* ролик на всю ширину, две серии в два столбика */
+  .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 10px; }
+  .work:first-child { grid-column: 1 / -1; }
+  .work figcaption { gap: 8px; padding-top: 12px; }
+  .work__name { font-size: 16px; line-height: 1.2; }
+  .works__hint { display: block; text-wrap: balance; margin: -12px 0 20px; font-size: 15px; line-height: 1.35; color: var(--dim); }
 
   .menu { padding: 70px 0 var(--pad); }
   .menu a { font-size: 7vw; padding: .6em var(--pad) .55em; }
