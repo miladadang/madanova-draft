@@ -121,7 +121,7 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
 .work { flex: var(--ar) 1 0; min-width: 0; display: flex; flex-direction: column; }
 .work__media { aspect-ratio: var(--ar); overflow: hidden; background: #111; }
 .work__media img { height: 100%; }
-.work figcaption { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; }
+.work__cap { flex: 1; display: flex; flex-direction: column; gap: 12px; padding-top: 18px; }
 .work__name { font-size: clamp(20px, 1.8vw, 26px); font-weight: 400; line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; }
 .work__series { white-space: nowrap; }
 .works__hint { display: none; } /* только на телефоне: там нет наведения */
@@ -132,6 +132,56 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
 @media (hover: hover) {
   .work:hover .work__media { transform: scale(1.025); }
 }
+
+/* страницы проектов: та же сетка, что на главной — по краям экрана */
+.project { padding-top: 56px; }
+.project__head { padding: 24px var(--pad) 0; }
+.project__back { display: inline-flex; align-items: center; gap: 10px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.arr-back { flex: none; transform: rotate(-135deg); } /* наша стрелка, развёрнутая назад */
+.project__title { flex-wrap: wrap; margin: clamp(24px, 3vw, 48px) 0 20px; }
+.project__title span:last-child { margin-left: auto; }
+.project__tags { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 24px; padding-top: 14px; border-top: 1px solid var(--line); }
+.project__tags p:nth-child(2) { margin-left: auto; }
+
+/* все кадры видны сразу: разная высота, один ряд, без движения */
+.shots {
+  --gap: clamp(10px, 1.4vw, 20px);
+  --H: min((100vw - 2 * var(--pad) - (var(--n) - 1) * var(--gap)) / var(--sum), max(320px, 100svh - 410px));
+  display: flex; justify-content: space-between; align-items: center; padding: clamp(20px, 2vw, 32px) var(--pad) 0;
+}
+.shot { flex: none; height: calc(var(--H) * var(--h)); aspect-ratio: var(--ar); padding: 0; overflow: hidden; background: #111; cursor: zoom-in; }
+.shot img { transition: transform .45s ease; }
+@media (hover: hover) { .shot:hover img { transform: scale(1.025); } }
+
+.film { padding: clamp(40px, 5vw, 72px) var(--pad) 0; }
+.film video { display: block; width: 100%; aspect-ratio: 16 / 9; background: #111; }
+
+/* задача / идея / моя работа: слева заголовок, справа текст, раскрывается по стрелке */
+.acc { padding: clamp(72px, 9vw, 140px) var(--pad) 0; }
+.acc__row {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 10px; align-items: start; /* половины как у кнопок внизу */
+  border-top: 1px solid var(--line); cursor: pointer;
+  font-size: clamp(28px, 3.6vw, 56px); /* номер, слово и стрелка — одного размера */
+}
+.acc__row h2 { grid-column: 1; grid-row: 1; font: inherit; }
+.acc__btn { display: flex; gap: .45em; width: 100%; padding: .55em 0; font: inherit; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; text-align: left; color: var(--dim); transition: color .25s; }
+.acc__row:hover .acc__btn, .acc__row.is-open .acc__btn { color: var(--fg); }
+.acc__panel { grid-column: 2; grid-row: 1; padding-right: calc(1.25em + 16px); display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows .35s ease, visibility .35s; }
+.acc__panel > div { overflow: hidden; }
+.acc__row.is-open .acc__panel { grid-template-rows: 1fr; visibility: visible; }
+.acc__text { max-width: 48ch; padding: 32px 0 40px; font-size: 16px; line-height: 1.45; letter-spacing: 0; color: var(--dim); } /* цвет основного текста первого экрана */
+.acc__arr { grid-column: 2; grid-row: 1; width: 1.25em; height: 1.25em; margin-top: .42em; justify-self: end; color: var(--dim); transition: transform .35s ease, color .25s; }
+.acc__row:hover .acc__arr { color: var(--fg); }
+.acc__row.is-open .acc__arr { transform: rotate(90deg); color: var(--fg); }
+
+/* кнопки того же размера, что на главной, каждая на половину ширины */
+.next { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: clamp(24px, 3vw, 48px) var(--pad) 0; padding: 20px 0 var(--pad); border-top: 1px solid var(--line); }
+
+/* кадр крупно и целиком, кнопка закрытия над фото */
+.lb { width: 100%; height: 100%; max-width: none; max-height: none; border: 0; padding: 0 var(--pad) var(--pad); background: var(--bg); color: var(--fg); }
+.lb[open] { display: flex; flex-direction: column; }
+.lb__close { align-self: flex-end; flex: none; display: flex; align-items: center; gap: 10px; min-height: 56px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+.lb img { flex: 1; min-height: 0; object-fit: contain; }
 
 /* узкие экраны: крупным названиям тесно в одном ряду — ролик сверху, две серии под ним */
 @media (min-width: 768px) and (max-width: 1199px) {
@@ -160,9 +210,27 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   /* ролик на всю ширину, две серии в два столбика */
   .works { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 10px; }
   .work:first-child { grid-column: 1 / -1; }
-  .work figcaption { gap: 8px; padding-top: 12px; }
+  .work__cap { gap: 8px; padding-top: 12px; }
   .work__name { font-size: 16px; line-height: 1.2; }
   .works__hint { display: block; text-wrap: balance; margin: -12px 0 20px; font-size: 15px; line-height: 1.35; color: var(--dim); }
+
+  .project { padding-top: 52px; }
+  .project__head { padding-top: 20px; }
+  .project__title { margin: 40px 0 20px; font-size: 11.5vw; }
+  .project__title span { white-space: nowrap; }
+  .shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding-top: 32px; }
+  .shot { width: 100%; height: auto; }
+  .shot:first-child { grid-column: 1 / -1; }
+  .film { padding-top: 32px; }
+  .project__tags { flex-direction: column; }
+  .project__tags p:nth-child(2) { align-self: flex-end; }
+  .acc { padding-top: 56px; }
+  .acc__row { grid-template-columns: minmax(0, 1fr) 1.25em; column-gap: 8px; font-size: 8vw; }
+  .acc__row h2 { grid-column: 1; grid-row: 1; }
+  .acc__arr { grid-column: 2; grid-row: 1; }
+  .acc__panel { grid-column: 1 / -1; grid-row: 2; padding-right: 0; }
+  .acc__text { padding: 0 0 24px; font-size: 15px; }
+  .next { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-top: 8px; }
 
   .menu { padding: 70px 0 var(--pad); }
   .menu a { font-size: 7vw; padding: .6em var(--pad) .55em; }
@@ -171,4 +239,4 @@ img { display: block; width: 100%; height: 100%; object-fit: cover; user-select:
   .menu a.menu__cta:hover { padding-left: 20px; }
 }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .work__media { transition: none; } .menu a { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .acc__panel, .acc__arr { transition: none; } html { scroll-behavior: auto; } .work__media { transition: none; } .menu a { transition: none; } }

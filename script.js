@@ -21,6 +21,9 @@
     }
   };
 
+  // тексты страниц проектов лежат в самой странице
+  if (window.PAGE_I18N) ['ru', 'en'].forEach(function (l) { Object.assign(dict[l], window.PAGE_I18N[l]); });
+
   function setLang(l) {
     document.documentElement.lang = l;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
@@ -90,8 +93,17 @@
   menu.addEventListener('click', function (e) { if (e.target.tagName === 'A') toggleMenu(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleMenu(false); });
 
+  // ---------- задача / идея / моя работа: каждая строка открывается сама по себе ----------
+  Array.prototype.forEach.call(document.querySelectorAll('.acc__row'), function (row) {
+    row.addEventListener('click', function () {
+      var on = row.classList.toggle('is-open');
+      row.querySelector('.acc__btn').setAttribute('aria-expanded', String(on));
+    });
+  });
+
   // ---------- ribbon: slow drift along a shallow arc, inside its own zone ----------
   var ribbon = document.querySelector('.ribbon');
+  if (!ribbon) return; // лента первого экрана есть только на главной
   var track = document.querySelector('.ribbon__track');
   var frames = Array.prototype.slice.call(document.querySelectorAll('.frame'));
   var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
