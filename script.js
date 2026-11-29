@@ -2,22 +2,22 @@
   // ---------- i18n ----------
   var dict = {
     ru: {
-      menu: 'Меню',
+      menu: 'Меню', menu_close: 'Закрыть',
       nav_work: 'Работы', nav_recognition: 'Признание', nav_services: 'Услуги', nav_about: 'Обо мне', nav_contact: 'Контакты',
       role: 'AI-креативный директор', role2: 'AI-продакшн',
       h1a: 'Привет, я', h1b: 'Саша Мадэнова',
       m1: 'Привет,', m2: 'я Саша', m3: 'Мадэнова', top_cta: 'Обсудить проект',
       cta: 'Смотреть работы', tag: 'Фотосерии и имиджевые ролики для fashion-брендов',
-      w_s1: 'Серия 01', w_s2: 'Серия 02', w_film: 'Имиджевый ролик', w_photo: 'AI-фотосерия', w_hint: 'Нажмите на работу, чтобы открыть проект'
+      w_s1: 'Серия 01', w_s2: 'Серия 02', w_film: 'Спек-ролик', w_photo: 'AI-фотосерия', w_hint: 'Нажмите на работу, чтобы открыть проект'
     },
     en: {
-      menu: 'Menu',
+      menu: 'Menu', menu_close: 'Close',
       nav_work: 'Work', nav_recognition: 'Recognition', nav_services: 'Services', nav_about: 'About', nav_contact: 'Contact',
       role: 'AI Creative Director', role2: 'AI Production',
       h1a: 'Hello, I’m', h1b: 'Sasha Madenova',
       m1: 'Hello,', m2: 'I’m Sasha', m3: 'Madenova', top_cta: 'Discuss a project',
       cta: 'View work', tag: 'Photo series and brand films for fashion brands',
-      w_s1: 'Series 01', w_s2: 'Series 02', w_film: 'Brand film', w_photo: 'AI photo series', w_hint: 'Tap a work to open the project'
+      w_s1: 'Series 01', w_s2: 'Series 02', w_film: 'Spec film', w_photo: 'AI photo series', w_hint: 'Tap a work to open the project'
     }
   };
 

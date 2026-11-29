@@ -17,7 +17,8 @@
       document.documentElement.style.overflow = 'hidden';
     });
   });
-  lb.querySelector('.lb__close').addEventListener('click', function () { lb.close(); });
+  // закрывается кнопкой или нажатием в любом месте, в том числе по фото
+  lb.addEventListener('click', function () { lb.close(); });
   lb.addEventListener('close', function () { document.documentElement.style.overflow = ''; });
   lb.addEventListener('keydown', function (e) {
     if (e.key === 'ArrowRight') show(Number(lb.dataset.index) + 1);
