@@ -10,7 +10,45 @@
       cta: 'Смотреть работы', tag: 'Фотосерии и имиджевые ролики для fashion-брендов',
       w_s1: 'Серия 01', w_s2: 'Серия 02', w_film: 'Спек-ролик', w_photo: 'AI-фотосерия', w_hint: 'Нажмите на работу, чтобы открыть проект',
       rec_a: 'Премия', rec_award: 'AI Design Awards 2026', rec_b: 'Отличие', rec_c: 'Категория', rec_d: 'Выставка',
-      rec_city: 'Барселона, Испания', rec_date: 'март 2027', rec_cert: 'Смотреть сертификат'
+      rec_city: 'Барселона, Испания', rec_date: 'март 2027', rec_cert: 'Смотреть сертификат',
+      svc_lead1: "Создаю концептуальные AI-фотосерии и имиджевые ролики для брендов.",
+      svc_lead2: "Работаю по готовому визуальному направлению или разрабатываю концепцию с нуля.",
+      how_a: "Как мы",
+      how_b: "работаем",
+      s1a: "AI-фотосерия",
+      s1b: "по концепции бренда",
+      s1u: "за кадр",
+      s2a: "AI-фотосерия",
+      s2b: "с разработкой концепции",
+      s2u: "за 5 кадров",
+      s3a: "Короткий AI-ролик",
+      s3b: "из фотосерии до 10 секунд",
+      s3u: "",
+      s4a: "AI-ролик с нуля",
+      s4b: "до 10 секунд",
+      s4u: "",
+      s5a: "Имиджевый AI-ролик",
+      s5b: "свыше 10 секунд",
+      s5u: "",
+      s1d: "Работаю по вашему ТЗ и референсам, создаю кадры, выполняю ручную ретушь и цветокоррекцию. Минимальный объём — 5 кадров. Цена зависит от того, сколько продуктов в кадре, нужна ли модель и насколько сложна сцена. Ориентир по срокам — 5–14 дней.",
+      s1p: "4 000–7 000 ₽",
+      s2d: "Бриф, визуальная концепция, мудборд, создание кадров, ручная ретушь и цветокоррекция. Срок согласовываем по брифу.",
+      s2p: "От 45 000 ₽",
+      s3d: "Анимация утверждённых кадров. Стоимость зависит от количества кадров и сложности движения. Ориентир по срокам — 5 дней.",
+      s3p: "От 20 000 ₽",
+      s4d: "Идея, создание и анимация 5–7 планов, базовый монтаж и цветокоррекция. Ориентир — 5–10 рабочих дней.",
+      s4p: "От 40 000 ₽",
+      s5d: "Концепция, сценарий, мудборд, создание и анимация сцен, базовый монтаж и цветокоррекция. Ориентир — 14–20 дней.",
+      s5p: "От 65 000 ₽",
+      svc_note: "На брифе или созвоне обсуждаем задачу, площадки, форматы и сроки. После этого я готовлю предложение с точными сроками, стоимостью и составом работ. Адаптацию под площадки, дополнительные кадры, срочное производство, сложный монтаж, озвучку и саунд-дизайн рассчитываю отдельно.",
+      how1t: "Бриф и смета",
+      how1d: "Согласовываем объём работ, сроки и форматы. После подписания договора и приложения вносится 50% предоплаты.",
+      how2t: "Концепция и производство",
+      how2d: "В зависимости от проекта согласовываем мудборд и раскадровку, затем кадры. Для видео после утверждения кадров согласовываем анимацию и переходим к монтажу.",
+      how3t: "Правки",
+      how3d: "В фотосерию включён один раунд правок по кадрам. В ролик с нуля — один раунд по статичным кадрам и один по анимации. В ролик из готовой фотосерии — один раунд правок по анимации. Раунд — это один сводный список замечаний. Технические недочёты исправляю бесплатно. К ним относятся искажения формы изделия, ошибки в деталях и отклонения от согласованной цветокоррекции и эффектов. Дополнительные правки согласовываем и оцениваем отдельно.",
+      how4t: "Приёмка и передача",
+      how4d: "Вы утверждаете просмотровую версию и вносите оставшиеся 50%. После оплаты я передаю финальные файлы в полном качестве."
     },
     en: {
       menu: 'Menu', menu_close: 'Close',
@@ -21,17 +59,65 @@
       cta: 'View work', tag: 'Photo series and brand films for fashion brands',
       w_s1: 'Series 01', w_s2: 'Series 02', w_film: 'Spec film', w_photo: 'AI photo series', w_hint: 'Tap a work to open the project',
       rec_a: 'Award', rec_award: '2026 AI Design Awards', rec_b: 'Recognition', rec_c: 'Category', rec_d: 'Exhibition',
-      rec_city: 'Barcelona, Spain', rec_date: 'March 2027', rec_cert: 'View certificate'
+      rec_city: 'Barcelona, Spain', rec_date: 'March 2027', rec_cert: 'View certificate',
+      svc_lead1: "I create conceptual AI photo series and brand videos.",
+      svc_lead2: "I work within an existing visual direction or develop a concept from scratch.",
+      how_a: "How we",
+      how_b: "work",
+      s1a: "AI photo series",
+      s1b: "for your brand concept",
+      s1u: "",
+      s2a: "AI photo series",
+      s2b: "with concept development",
+      s2u: "",
+      s3a: "Short AI video",
+      s3b: "from photos, up to 10 sec",
+      s3u: "",
+      s4a: "AI video from scratch",
+      s4b: "up to 10 seconds",
+      s4u: "",
+      s5a: "AI brand video",
+      s5b: "over 10 seconds",
+      s5u: "",
+      s1d: "I work from your brief and references, create the images, and handle manual retouching and color grading. Minimum of five images. Pricing depends on the number of products per image, whether a model is needed, and scene complexity. Typical turnaround is 5–14 days.",
+      s1p: "Pricing on request",
+      s2d: "Brief, visual concept, mood board, image creation, manual retouching, and color grading. We agree on the timeline based on the brief.",
+      s2p: "Pricing on request",
+      s3d: "Animation of approved images. Pricing depends on the number of images and the complexity of the movement. Typical turnaround is 5 days.",
+      s3p: "Pricing on request",
+      s4d: "Creative idea, creation and animation of 5–7 shots, basic editing, and color grading. Typical turnaround is 5–10 business days.",
+      s4p: "Pricing on request",
+      s5d: "Concept, script, mood board, scene creation and animation, basic editing, and color grading. Typical turnaround is 14–20 days.",
+      s5p: "Pricing on request",
+      svc_note: "For international clients, pricing and payment terms are agreed individually based on the project brief. We discuss the goals, channels, formats, and timeline before I prepare a quote. Platform adaptations, additional shots, rush production, advanced editing, voice-over, and sound design are quoted separately.",
+      how1t: "Brief and quote",
+      how1d: "We agree on the scope, timeline, formats, and payment schedule before production.",
+      how2t: "Concept and production",
+      how2d: "Depending on the project, we approve the mood board and storyboard, then the stills. For video, we review the animation after the stills are approved, then move on to editing.",
+      how3t: "Revisions",
+      how3d: "A photo series includes one round of image revisions. A video created from scratch includes one round for stills and one for animation. A video based on an existing photo series includes one animation round. Each round covers one consolidated list of comments. I correct technical issues free of charge, including distorted product shapes, errors in details, and departures from the agreed color grading and effects. We agree on and price additional revisions separately.",
+      how4t: "Approval and delivery",
+      how4d: "You approve a preview version. I deliver the final files in full quality once payment is complete."
     }
   };
 
   // тексты страниц проектов лежат в самой странице
   if (window.PAGE_I18N) ['ru', 'en'].forEach(function (l) { Object.assign(dict[l], window.PAGE_I18N[l]); });
 
+  // типографика: предлог, союз или число не остаются в конце строки
+  var SHORT = /(^|[\s\u00a0(«])(а|без|в|во|для|до|вы|за|и|из|как|мы|что|я|или|к|ко|на|не|ни|но|о|об|от|по|под|при|про|с|со|у|a|an|and|at|by|for|in|of|on|or|the|to|we) +/gi;
+  function typo(s) {
+    return s.replace(SHORT, '$1$2\u00a0').replace(SHORT, '$1$2\u00a0')
+      .replace(/ —/g, '\u00a0—')
+      .replace(/(\d) +(?=[а-яёa-z₽%])/gi, '$1\u00a0')
+      .replace(/(AI|саунд|voice)-/g, '$1-\u2060')   // «AI-» не отрывается от слова
+      .replace(/(\d)–(\d)/g, '$1\u2060–\u2060$2');
+  }
+
   function setLang(l) {
     document.documentElement.lang = l;
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
-      el.textContent = dict[l][el.getAttribute('data-i18n')];
+      el.textContent = typo(dict[l][el.getAttribute('data-i18n')]);
     });
     document.querySelectorAll('[data-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.dataset.lang === l));
@@ -98,10 +184,10 @@
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') toggleMenu(false); });
 
   // ---------- задача / идея / моя работа: каждая строка открывается сама по себе ----------
-  Array.prototype.forEach.call(document.querySelectorAll('.acc__row'), function (row) {
+  Array.prototype.forEach.call(document.querySelectorAll('.acc__row, .srow'), function (row) {
     row.addEventListener('click', function () {
       var on = row.classList.toggle('is-open');
-      row.querySelector('.acc__btn').setAttribute('aria-expanded', String(on));
+      row.querySelector('button').setAttribute('aria-expanded', String(on));
     });
   });
 
