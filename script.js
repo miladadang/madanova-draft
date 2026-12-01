@@ -1,10 +1,15 @@
 (function () {
+  // ---------- контакты: настоящие адреса меняются здесь, в одном месте ----------
+  var CONTACT = {
+    email: 'hello@sashamadenova.com',   // ЗАГЛУШКА: заменить на рабочую почту до публикации
+    telegram: ''                          // например 'https://t.me/имя'; пока пусто — кнопка скрыта
+  };
   // ---------- i18n ----------
   var dict = {
     ru: {
-      contact_email: 'Почта',
+      contact_copy: 'Скопировать почту', contact_copied: 'Скопировано',
       footer_privacy: 'Политика обработки персональных данных',
-      footer_top: 'Наверх', footer_first: 'Саша', footer_last: 'Мадэнова',
+      footer_top: 'Наверх',
       about_portrait: 'Место для портрета',
       about_lead_a: "Привет, я Саша Мадэнова, креативный директор. Создаю концептуальные фотосерии и имиджевые ролики для брендов.",
       about_lead_b: "Мой основной фокус — фэшн. Разрабатываю концепции с нуля и работаю с визуальным языком бренда.",
@@ -61,9 +66,9 @@
       how4d: "Вы утверждаете просмотровую версию и вносите оставшиеся 50%. После оплаты я передаю финальные файлы в полном качестве."
     },
     en: {
-      contact_email: 'Email',
+      contact_copy: 'Copy email', contact_copied: 'Copied',
       footer_privacy: 'Personal Data Processing Policy',
-      footer_top: 'Back to top', footer_first: 'Sasha', footer_last: 'Madenova',
+      footer_top: 'Back to top',
       about_portrait: 'Portrait placeholder',
       about_lead_a: "Hello, I’m Sasha Madenova, a creative director. I create conceptual photo series and brand films, with a focus on fashion.",
       about_lead_b: "I develop concepts from scratch and work within a brand’s established visual language.",
@@ -191,6 +196,34 @@
   window.addEventListener('resize', fitTitle);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitTitle);
   fitTitle();
+
+  // ---------- контакты: почта крупной строкой на всю ширину ----------
+  var mail = document.getElementById('mail');
+  if (mail) {
+    var addr = mail.querySelector('.contact__addr'), at = CONTACT.email.indexOf('@') + 1;
+    addr.innerHTML = '<span>' + CONTACT.email.slice(0, at) + '</span><span>' + CONTACT.email.slice(at) + '</span>';
+    mail.href = document.getElementById('mailCta').href = 'mailto:' + CONTACT.email;
+    var tg = document.getElementById('tg');
+    if (CONTACT.telegram) { tg.href = CONTACT.telegram; tg.hidden = false; } else { document.querySelector('.contact__channels').classList.add('is-single'); }
+    var copy = document.getElementById('copyMail'), label = copy.querySelector('span');
+    copy.addEventListener('click', function () {
+      function done() {
+        label.textContent = dict[document.documentElement.lang].contact_copied;
+        setTimeout(function () { label.textContent = dict[document.documentElement.lang].contact_copy; }, 1800);
+      }
+      if (navigator.clipboard) navigator.clipboard.writeText(CONTACT.email).then(done, done); else done();
+    });
+    var fitMail = function () {
+      var w = document.documentElement.clientWidth - 2 * parseFloat(getComputedStyle(document.querySelector('.section')).paddingLeft);
+      mail.style.fontSize = '100px';
+      var lw = addr.getBoundingClientRect().width;
+      mail.style.fontSize = Math.max(14, (w - 16) / (lw / 100 + .5)) + 'px';
+    };
+    window.fitMail = fitMail;
+    window.addEventListener('resize', fitMail);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitMail);
+    fitMail();
+  }
 
   // ---------- menu ----------
   var btn = document.querySelector('.menu-btn');

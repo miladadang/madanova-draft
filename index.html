@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@300;400;500&display=swap&subset=cyrillic,latin" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=47">
+  <link rel="stylesheet" href="styles.css?v=49">
 </head>
 <body>
   <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="arr" viewBox="0 0 20 20"><path d="M4.5 15.5 15.5 4.5M6.5 4.5H15.5V13.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="miter" stroke-linecap="butt"/></symbol></svg>
@@ -198,21 +198,21 @@
     </section>
     <section class="section contact" id="contact" aria-labelledby="contact-title">
       <h2 class="section__head" id="contact-title"><span aria-hidden="true">05</span><span data-i18n="nav_contact">Контакты</span></h2>
+      <a class="contact__mail" id="mail" href="mailto:"><span class="contact__addr"></span><svg aria-hidden="true" viewBox="0 0 20 20"><use href="#arr"/></svg></a>
       <div class="contact__grid">
-        <button type="button" class="cta cta--white" disabled><span data-i18n="top_cta">Обсудить проект</span><svg aria-hidden="true" width="18" height="18"><use href="#arr"/></svg></button>
+        <a class="cta cta--white" id="mailCta" href="mailto:"><span data-i18n="top_cta">Обсудить проект</span><svg aria-hidden="true" width="18" height="18"><use href="#arr"/></svg></a>
         <div class="contact__channels">
-          <button type="button" class="cta" disabled><span data-i18n="contact_email">Почта</span><svg aria-hidden="true" width="18" height="18"><use href="#arr"/></svg></button>
-          <button type="button" class="cta" disabled><span lang="en">Telegram</span><svg aria-hidden="true" width="18" height="18"><use href="#arr"/></svg></button>
+          <a class="cta" id="tg" href="#" target="_blank" rel="noopener" hidden><span lang="en">Telegram</span><svg aria-hidden="true" width="18" height="18"><use href="#arr"/></svg></a>
+          <button type="button" class="cta" id="copyMail"><span data-i18n="contact_copy">Скопировать почту</span><svg aria-hidden="true" width="18" height="18"><use href="#arr"/></svg></button>
         </div>
       </div>
     </section>
   </main>
 
   <footer class="footer">
-    <p class="footer__signature" aria-hidden="true"><span data-i18n="footer_first">Саша</span><span data-i18n="footer_last">Мадэнова</span></p>
     <div class="footer__meta">
-      <span class="logo">@sashamadenova.ai</span>
       <span data-i18n="footer_privacy">Политика обработки персональных данных</span>
+      <span class="logo">@sashamadenova.ai</span>
       <a href="#top"><span data-i18n="footer_top">Наверх</span> <span aria-hidden="true">↑</span></a>
     </div>
   </footer>
@@ -222,6 +222,6 @@
     <img alt="">
   </dialog>
 
-  <script src="script.js?v=47"></script>
+  <script src="script.js?v=49"></script>
 </body>
 </html>
