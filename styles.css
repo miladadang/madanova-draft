@@ -332,3 +332,71 @@ p, dd { text-wrap: pretty; }
 }
 
 @media (prefers-reduced-motion: reduce) { .acc__panel, .acc__arr, .srow__panel, .srow__arr { transition: none; } html { scroll-behavior: auto; } .work__media { transition: none; } .menu a { transition: none; } }
+
+/* Обо мне: одно крупное предложение в два тона, ниже портрет и два абзаца по столбцам сетки */
+.about__lead { max-width: 62em; font-size: clamp(24px, 2.9vw, 46px); line-height: 1.12; letter-spacing: -.025em; color: var(--dim); }
+.about__lead b { font-weight: 400; color: var(--fg); }
+.about { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--gap); margin-top: clamp(48px, 7vw, 110px); align-items: start; }
+.about__portrait { grid-column: 1; display: flex; align-items: flex-end; aspect-ratio: 3 / 4; padding: 14px; border: 1px solid var(--line); background: #0a0a0a; }
+.about__col { display: flex; flex-direction: column; gap: 18px; padding-top: 18px; border-top: 1px solid var(--line); }
+.about__col--task { grid-column: 3; }
+.about__col--ai { grid-column: 4; }
+.about__text { font-size: clamp(18px, 1.75vw, 26px); line-height: 1.28; letter-spacing: -.012em; }
+
+@media (max-width: 767px) {
+  .about__lead { font-size: 6vw; }
+  .about { grid-template-columns: minmax(0, 1fr); margin-top: 40px; gap: 28px; }
+  .about__portrait { width: 76%; max-width: 320px; }
+  .about__col--task, .about__col--ai { grid-column: 1; }
+  .about__text { font-size: 18px; }
+}
+
+/* Contacts resolve into the footer's full-width signature. */
+.contact.section:last-child { padding-bottom: 0; }
+.contact__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+  padding: 20px 0 clamp(48px, 7vw, 104px);
+  border-top: 1px solid var(--line);
+}
+.contact__channels {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--gap);
+}
+.contact__grid .cta:disabled { cursor: default; opacity: 1; background: transparent; color: var(--fg); }
+.contact__grid .cta--white:disabled { background: var(--fg); color: var(--bg); }
+.footer { padding: 0 var(--pad) var(--pad); }
+.footer__meta {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap);
+  align-items: baseline;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  font-size: 13px;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.footer__meta > span:nth-child(2) { grid-column: 3; color: var(--dim); }
+.footer__meta a { justify-self: end; }
+.footer__signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-bottom: clamp(24px, 4vw, 64px);
+  font-size: 17vw;
+  line-height: .88;
+  letter-spacing: -.055em;
+  text-transform: uppercase;
+}
+.footer__signature span:last-child { align-self: flex-end; }
+
+@media (max-width: 767px) {
+  .contact__grid { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  .contact__channels { gap: 8px; }
+  .contact__channels .cta { padding-inline: 12px; }
+  .footer__meta { grid-template-columns: minmax(0, 1fr) auto; gap: 14px; }
+  .footer__meta > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+}

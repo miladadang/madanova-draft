@@ -2,6 +2,16 @@
   // ---------- i18n ----------
   var dict = {
     ru: {
+      contact_email: 'Почта',
+      footer_privacy: 'Политика обработки персональных данных',
+      footer_top: 'Наверх', footer_first: 'Саша', footer_last: 'Мадэнова',
+      about_portrait: 'Место для портрета',
+      about_lead_a: "Привет, я Саша Мадэнова, креативный директор. Создаю концептуальные фотосерии и имиджевые ролики для брендов.",
+      about_lead_b: "Мой основной фокус — фэшн. Разрабатываю концепции с нуля и работаю с визуальным языком бренда.",
+      about_task_tag: "Задача",
+      about_task: "Моя задача — раскрыть ДНК бренда через визуальные истории, которые вовлекают зрителя и передают характер бренда. Я создаю контрастную атмосферу, сочетая разные по характеру фактуры и выстраивая светотеневые конструкции.",
+      about_ai_tag: "До AI",
+      about_ai: "До работы с AI я занималась дизайном интерьеров. Оттуда в мои проекты пришло внимание к свету, материалам и композиции. Мои статьи выходили в онлайн-версии журнала SALON, а одна из них — в печатном выпуске газеты Metro.",
       menu: 'Меню', menu_close: 'Закрыть',
       nav_work: 'Работы', nav_recognition: 'Признание', nav_services: 'Услуги', nav_about: 'Обо мне', nav_contact: 'Контакты',
       role: 'AI-креативный директор', role2: 'AI-продакшн',
@@ -51,6 +61,16 @@
       how4d: "Вы утверждаете просмотровую версию и вносите оставшиеся 50%. После оплаты я передаю финальные файлы в полном качестве."
     },
     en: {
+      contact_email: 'Email',
+      footer_privacy: 'Personal Data Processing Policy',
+      footer_top: 'Back to top', footer_first: 'Sasha', footer_last: 'Madenova',
+      about_portrait: 'Portrait placeholder',
+      about_lead_a: "Hello, I’m Sasha Madenova, a creative director. I create conceptual photo series and brand films, with a focus on fashion.",
+      about_lead_b: "I develop concepts from scratch and work within a brand’s established visual language.",
+      about_task_tag: "Aim",
+      about_task: "My aim is to express a brand’s DNA through visual stories that draw viewers in and convey its character. I create atmosphere by pairing contrasting textures and shaping scenes with light and shadow.",
+      about_ai_tag: "Before AI",
+      about_ai: "Before working with AI, I was an interior designer. That experience shaped my eye for light, materials and composition. My articles appeared in the online edition of SALON magazine, and one was published in the print edition of Metro.",
       menu: 'Menu', menu_close: 'Close',
       nav_work: 'Work', nav_recognition: 'Recognition', nav_services: 'Services', nav_about: 'About', nav_contact: 'Contact',
       role: 'AI Creative Director', role2: 'AI Production',
