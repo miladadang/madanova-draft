@@ -377,3 +377,20 @@ p, dd { text-wrap: pretty; }
   .footer__meta > span:nth-child(2) { grid-column: 1; }
   .footer__meta a { grid-column: 2; }
 }
+
+/* прелоадер «Счётчик» */
+.pl-lock { overflow: hidden; }
+.pl { position: fixed; inset: 0; z-index: 1000; background: var(--bg); transition: transform .9s cubic-bezier(.76,0,.18,1); }
+.pl--out { transform: translateY(-101%); }
+.pl__tag { position: absolute; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.pl__tl { left: var(--pad); top: var(--pad); }
+.pl__tr { right: var(--pad); top: var(--pad); }
+.pl__frame { position: absolute; left: calc(50% + var(--gap) / 2); top: 50%; transform: translateY(-50%); height: min(70vh, (50vw - var(--pad)) * 4 / 3); aspect-ratio: 3 / 4; overflow: hidden; background: #111; }
+.pl__frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+.pl__frame img.cur { opacity: 1; }
+.pl__num { position: absolute; left: var(--pad); bottom: var(--pad); font-size: min(22vw, 34vh); font-weight: 400; letter-spacing: -.04em; line-height: .9; text-transform: uppercase; font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .pl__frame { left: var(--pad); right: var(--pad); width: auto; height: 52vh; top: 40%; aspect-ratio: auto; }
+  .pl__num { font-size: 32vw; }
+  .pl__tr { top: calc(var(--pad) + 20px); left: var(--pad); right: auto; }
+}
